@@ -1,51 +1,35 @@
-<p align="center"><img src="https://laravel.com/assets/img/components/logo-laravel.svg"></p>
+# Sistem Inventory & Permintaan ATK (Laravel 5.4)
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
-</p>
+Aplikasi web berbasis **Laravel 5.4** untuk mengelola stok Alat Tulis Kantor (ATK), pencatatan barang masuk/keluar, pengajuan permintaan barang oleh user, serta proses persetujuan berjenjang oleh admin.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel attempts to take the pain out of development by easing common tasks used in the majority of web projects, such as:
+### Admin
+- **Dashboard & Manajemen Stok:** Ringkasan stok barang serta fitur *restock* cepat.
+- **Master Barang & User:** CRUD data item ATK dan pengelolaan akun pengguna berbasis role (`admin` / `user`).
+- **Approval Transaksi:** Menyetujui (*approve*) atau menolak (*reject*) pengajuan permintaan ATK secara satuan maupun sekaligus (*approve all*).
+- **Riwayat Stok:** Pelacakan riwayat barang masuk (*Stock In*) dan barang keluar (*Stock Out*).
+- **Laporan & Ekspor:** Pembuatan laporan inventory dengan ekspor ke format **PDF** dan **Excel**.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### User
+- **Dashboard Permintaan:** Memantau status pengajuan ATK pribadi.
+- **Pengajuan Barang:** Formulir permintaan ATK yang langsung masuk ke antrean persetujuan admin.
 
-Laravel is accessible, yet powerful, providing tools needed for large, robust applications. A superb combination of simplicity, elegance, and innovation give you tools you need to build any application with which you are tasked.
+## Tech Stack
 
-## Learning Laravel
+- **Backend:** PHP, Laravel 5.4
+- **Frontend:** Blade Templates, Bootstrap / CSS
+- **Database:** MySQL / MariaDB (Eloquent ORM & Migrations)
 
-Laravel has the most extensive and thorough documentation and video tutorial library of any modern web application framework. The [Laravel documentation](https://laravel.com/docs) is thorough, complete, and makes it a breeze to get started learning the framework.
+## Menjalankan Secara Lokal
 
-If you're not in the mood to read, [Laracasts](https://laracasts.com) contains over 900 video tutorials on a range of topics including Laravel, modern PHP, unit testing, JavaScript, and more. Boost the skill level of yourself and your entire team by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for helping fund on-going Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](http://patreon.com/taylorotwell):
-
-- **[Vehikl](http://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[British Software Development](https://www.britishsoftware.co)**
-- **[Styde](https://styde.net)**
-- [Fragrantica](https://www.fragrantica.com)
-- [SOFTonSOFA](https://softonsofa.com/)
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](http://laravel.com/docs/contributions).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell at taylor@laravel.com. All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](http://opensource.org/licenses/MIT).
+```bash
+git clone https://github.com/glenbayu/Inventory_ATK_Laravel5.4.git
+cd Inventory_ATK_Laravel5.4
+composer install
+cp .env.example .env
+php artisan key:generate
+# Sesuaikan konfigurasi DB_* di file .env
+php artisan migrate --seed
+php artisan serve
+```
